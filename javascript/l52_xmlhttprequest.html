@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>XMLHttpRequest</title>
+</head>
+<body>
+<h1>비동기식 실행 , 비동기식 통신</h1>
+<p>오래걸리는 일을 비동기적 실행으로 위임하기 위함
+ 오래걸리거나 무한 반복이 되는 일이 있으면, 브라우저 렌더링이 안되기 때문에 비동기식 실행이 존재함</p>
+<p>통신(Ajax)은 오래걸리는 일이기 때문에 비동기식으로 실행됨!</p>
+
+<hr>
+<table border="1" width="400">
+    <thead>
+    <tr>
+        <th>index</th>
+        <th>이름</th>
+        <th>나이</th>
+    </tr>
+    </thead>
+    <tbody id = "usersTbody">
+
+    </tbody>
+</table>
+
+<script>
+    const usersTbody = document.getElementById("usersTbody");
+
+    //비동기식 실행
+    let str ="안녕";
+    //setTimeout, setInterval , XMLHttpRequest , fetch  -> web
+    // setTimeout(()=>{
+    //     str+="하세요"
+    // },0)
+    console.log(str) // 동기적 실행 시 안녕하세요
+    //setTimeout 비동기적으로 or 따로 실행되기 때문에 "안녕"
+    // setTimeout(()=>{console.log(str);},1000)
+
+
+    let users;
+    const req = new XMLHttpRequest();
+    req.open("GET","./l51_users.json");
+    req.send();
+    users = req.responseText;
+
+    //통신이 언제 끝날지 모르기 때문에 == 비동기적으로 실행되기 때문에
+    //끝나는 시점에 동작하는 함수 onload를 제공!
+    req.onload = function (){
+        users = req.responseText;
+        console.log("onload users",users)
+        //"{\"user\:[]}" : json 문자열로된 객체 명세서
+        // **객체를 바로 통신에 사용할 수 없다 == binary데이터
+        const usersObj = JSON.parse(users);
+        let i = 0;
+
+        console.log("usersObj",usersObj)
+        let html = "";
+        for(let u of usersObj){
+            html +=`
+            <tr>
+                <td>${i++}</td>
+                <td>${u.name}</td>
+                <td>${u["age"]}</td>
+            </tr>
+            `;
+        }
+
+        usersTbody.innerHTML = html;
+        usersObj.forEach((u,i)=>{
+            const tr = document.createElement("tr");
+            const td1 = document.createElement("td");
+            const td2 = document.createElement("td");
+            const td3 = document.createElement("td");
+            // td1.innerText = u.index
+            td1.innerText = i;
+            td2.innerText = u.name;
+            td3.innerText = u.age;
+            tr.append(td1,td2,td3);
+            // tr.append(td1)
+            // tr.append(td2)
+            // tr.append(td3)
+            usersTbody.append(tr);
+        })
+    }
+
+
+    console.log("users",users)
+
+</script>
+</body>
+</html>

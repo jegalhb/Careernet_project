@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>fetch API로 비동기 통신을 하자!</title>
+</head>
+<body>
+<h1>fetch API로 비동기 통신을 하자!</h1>
+<hr>
+<div>
+    <p>
+        <button id ="ex1">fetch 로  users불러오기</button>
+        <button id ="ex2">XMLHTTp Request 로  users불러오기</button>
+        <button id ="ex3">JSON.pase</button>
+        <button id ="ex4">fetch로 Text_pase</button>
+        <button id ="ex5">fetch로 js객체->json문자열 후 다시 js객체로 변환 </button>
+        <button id = "ex6">깊은 복사데이터를 가져와서 filter해보기</button>
+    </p>
+    <div id="ex1Container"></div>
+    <div id="ex2Container"></div>
+    <div id="ex3Container"></div>
+    <div id="ex4Container"></div>
+    <div id="ex5Container"></div>
+    <div id="ex6Container"></div>
+</div>
+<script>
+    ex1.addEventListener("click",()=>{
+        fetch("./data.json")
+            .then((res)=>{
+                console.log(res);
+                return res.json();
+            }).then((data)=>{
+            console.log(data)
+            ex1Container.innerText=
+                JSON.stringify(data);
+        })
+
+    });
+
+    ex2.addEventListener("click",()=>{
+        const req=new XMLHttpRequest();
+        req.open("GET","./data.json")
+        req.send();
+        req.onload = function (){
+            const userObj  = JSON.parse(req.responseText); // responseText => 통신해서 받아온데이터를 문자열로
+            ex2Container.innerText=JSON.stringify(userObj,null,2)
+        }
+    })
+
+    ex3.addEventListener("click",()=>{
+        const req = new XMLHttpRequest();
+        req.open("GET" , "./data.json")
+        req.send();
+        req.onload = function (){
+            const parsedObj = JSON.parse(req.responseText);
+            const jsonString = JSON.stringify(parsedObj,null,2);
+            console.log(jsonString)
+        }
+    })
+
+    ex4.addEventListener("click",()=>{
+        fetch("./data.json")
+            .then((res)=>{
+                return res.text();
+            }).then((text)=>{
+            // return JSON.stringify(data,null,2);
+            // return JSON.parse(JSON.stringify(data,null,2));
+            data = JSON.parse(text);
+            console.log(data)
+        })
+    })
+
+    ex5.addEventListener("click",()=>{
+        fetch("./data.json")
+            .then((res)=>{
+                return res.json();
+            }).then((data)=>{
+            console.log(data)
+            // ex5Container.innerText=JSON.parse(JSON.stringify(data,null,2))
+
+            ex5Container.innerText=JSON.stringify(data,null,2)
+            return data;
+            // return JSON.parse(JSON.stringify(data,null,2))
+             // return JSON.parse(JSON.data)
+
+        })
+    })
+
+    ex6.addEventListener("click",()=>{
+        fetch("./data.json")
+            .then(res=> res.json())
+            .then(data=>{
+                return JSON.parse(JSON.stringify(data,null,2))
+            })
+            .then(clearData=>{
+                const filterData = clearData.filter(item=> item.id.startsWith("A"));
+                ex6Container.innerText=JSON.stringify(filterData,null,2)
+                console.log("아이디에A가 들어간것을 필터링한 결과 :",filterData)
+            })
+            // .then(data=>{ex6Container.innerText=JSON.stringify(data,null,2)})
+    })
+// async await
+//     ex6.addEventListener("click", async ()=>{
+//         const res = await fetch("./data.json");
+//         const data = await res.json();
+//         const filterData = data.filter(item=> item.id.startsWith("A"));
+//         ex6Container.innerText=JSON.stringify(filterData,null,2)
+//         console.log("아이디에A가 들어간것을 필터링한 결과 :",filterData)
+//         // .then(data=>{ex6Container.innerText=JSON.stringify(data,null,2)})
+//     })
+
+</script>
+</body>
+</html>

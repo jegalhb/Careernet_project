@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>browser 브라우저에서 모듈</title>
+    <script type="module" src="l05_module_import.js"></script>
+</head>
+<body>
+<h1>browser 브라우저에서 모듈</h1>
+<p>브라우저는 node.js와 전혀 상관없음. 브라우저에서 js를 실행하는 엔진이 따로 존재한다!</p>
+<p>npm은 browser와 상관이 없나? : npm으로 다운받은 js lib를 브라우저에서 참조하면 상관이 있어진다 ㄷㄷ</p>
+<p>module로 지정된 스크립트는 비동기적 로딩 == WepAPIs처럼
+실행 자체를 일반 script에 양보 {async}
+</p>
+
+<SCRIPT>
+    console.log("안녕1")
+</SCRIPT>
+
+<script type="module"> // import를 하려면 태그 타입에 module을 사용
+    import {sum} from "./l04_module_export.js";
+
+    console.log("모듈 this :",this)
+    console.log(sum(1,2,3))
+    await import("./l04_module_export.js").then()
+    console.log(Temporal.Now.zonedDateTimeISO().toString())
+</script>
+
+<script>
+    console.log("안녕")
+    console.log("스크립트 this:",this)
+    // 모듈로 지정한 script
+</script>
+
+</body>
+</html>

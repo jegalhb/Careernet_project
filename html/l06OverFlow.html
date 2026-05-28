@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>넘치는 자식노드의 컨텐츠 처리</title>
+    <style>
+        .parent{
+            background-color: #999999;
+            border: 4px solid;
+            /*블록의 컨텐츠 너비 높이 기본값*/
+            /*height: auto; 컨텐츠(자식요소)의 높이만큼 */
+            /*width: 100px; 부모요소의 너비와 같게*/
+            height: 200px;
+            /*기본값*/
+            /*overflow: visible; */
+            /*overflow: scroll;*/
+            overflow: auto;
+        }
+        .child{
+            background-color: hotpink;
+            border: 3px dashed purple;
+            height: 400px;
+            width: 50%;
+            margin: auto;
+        }
+    </style>
+</head>
+<body>
+<h1>넘치는 자식노드의 컨텐츠 처리</h1>
+<div class="parent">
+   <div class="child"></div>
+</div>
+<hr>
+<div class="parent">
+    <div class="child"
+    style="height: 150px; margin: 25px auto; box-sizing: border-box; width: 4000px"></div>
+    </div>
+<hr>
+<h2>text-wrap과 컨텐츠</h2>
+<ul>
+    <li>wrap : 부모요소가 텍스트인 자식요소를 감싸기 위해 세로로 커지는 것</li>
+    <li>no-wrap : 부모요소가 텍스트를 감싸지 않는 것</li>
+    <li></li>
+    <li></li>
+</ul>
+<div class="parent" style="height: auto;
+text-wrap: nowrap; overflow: visible"  >
+    text-wrap CSS 단축 속성은 요소 안의 텍스트가 어떻게 감싸지는지를 제어합니다. 다양한 값들은 다음을 제공합니다.
+
+    줄바꿈된 제목에서 더 균형있는 줄 길이 제공과 같은 타이포그래피 향상
+    줄 바꿈을 완전히 비활성화하기
+    참고 :> white-space-collapse 와text-wrap 속성은 white-space 단축 속성을 이용하여 함께 정의할 수 있습니다.
+</div>
+
+<hr>
+<div class="parent" style="height: auto;
+text-wrap-mode: nowrap; overflow: hidden; text-overflow: ellipsis; ">"  >
+    text-wrap CSS 단축 속성은 요소 안의 텍스트가 어떻게 감싸지는지를 제어합니다. 다양한 값들은 다음을 제공합니다.
+
+    줄바꿈된 제목에서 더 균형있는 줄 길이 제공과 같은 타이포그래피 향상
+    줄 바꿈을 완전히 비활성화하기
+    참고 :> white-space-collapse 와text-wrap 속성은 white-space 단축 속성을 이용하여 함께 정의할 수 있습니다.
+</div>
+<hr>
+<h2>text-wrap-mode가 wrap일때 텍스트 정렬을 이쁘게 정렬하기</h2>
+<div class="parent" style="height: auto;
+text-wrap: wrap; overflow: hidden; text-wrap-style: pretty; width: 250px" >
+    Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptatem aut cum eum id quos est.
+</div>
+</body>
+</html>

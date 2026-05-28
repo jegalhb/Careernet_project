@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>리소스를 참조하는 요소와 경로</title>
+</head>
+<body>
+<h1>리소스를 참조하는 요소와 경로</h1>
+<h2> img </h2>
+<div>
+    <img width="100"  src="https://s.pstatic.net/shopping.phinf/20260410_13/1f478da7-1328-4244-a0c8-ade8e37cbe76.jpg?type=f294_378" alt="">
+    <img width="100" src="/src/img/images.webp" alt="고양이사진">
+</div>
+<h2> iframe : 다른 리소스를 해당 리소스(html)에 포함 </h2>
+<iframe width="200" src="l02_attribute.html"></iframe>
+<hr>
+<iframe width="200" src="https://naver.com"></iframe>
+</body>
+<h1 id = "title">리소스를 참조하는 요소와 경로</h1>
+<h2>경로 path</h2>
+<!--http://localhost:63342/frontend_smu8/html/l09_src_path.html?_ijt=h5abrqm56kj3ob42emgjvcsu86&_ij_reload=RELOAD_ON_SAVE-->
+<ul>
+    <li>http:// , jdbc:// , fs:// : 절대경로 (완전히 다른 서버로 접속시 사용!)</li>
+    <li>/ : 루트상대경로 ( 같은 서버의 루트경로로 접속) </li>
+    <li>./ , . , ""(img , .img , ./img) : 현재폴더 기준으로 상대경로</li>
+    <li></li>
+    <li></li>
+</ul>
+<h2> img </h2>
+<div>
+    <img width="100"  src="https://s.pstatic.net/shopping.phinf/20260410_13/1f478da7-1328-4244-a0c8-ade8e37cbe76.jpg?type=f294_378" alt="">
+    <img width="100" src="/src/img/images.webp" alt="고양이사진">
+</div>
+<h2> iframe : 다른 리소스를 해당 리소스(html)에 포함 </h2>
+<iframe width="200" src="l02_attribute.html"></iframe>
+<hr>
+<iframe width="200" src="https://naver.com"></iframe>
+
+
+<h2>a : 링크를 만드는 태그 (하이퍼텍스트)</h2>
+<p>
+    <a href="https://naver.com">네이버</a>
+    <a href="https://naver.com" target="_blank">네이버</a>
+    <a href="">현재내위치</a>
+    <a href="./l02_attribute.html">l02_attribute.html</a>
+
+    <br><br><br><br><br><br><br><br><br><br><br><br><br>
+    <a href="#title">id = title인 요소를 찾겟다</a>
+</p>
+
+
+
+<body>
+</body>
+</html>

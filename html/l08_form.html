@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>양식요소</title>
+</head>
+<body>
+<h1>양식요소 form</h1>
+<hr>
+<form action="/post.html">
+    <label>
+        아이디 : <input type="text" name="id" value="jegal">
+    </label>
+    <br><br>
+    <label for="userPw">비밀번호</label>
+    <input type="password" id="userPw" name="pw" value="1234">
+    <p>
+        <button>제출</button>
+    </p>
+    <p>https://www.naver.com/</p>
+    <p>http://localhost:63342/frontend_smu8/html/l08_form.html?_ijt=fr4co7lt9b8f086ik4dphgfdem&_ij_reload=RELOAD_ON_SAVE</p>
+    <p>http://localhost:63342/frontend_smu8/html/l08_form.html?_ijt=fr4co7lt9b8f086ik4dphgfdem&_ij_reload=RELOAD_ON_SAVE</p>
+    <p>http://localhost:63342/frontend_smu8/html/l08_form.html?_ijt=fr4co7lt9b8f086ik4dphgfdem&_ij_reload=RELOAD_ON_SAVE<p>
+</form>
+<hr>
+<h2>양식 데이터를 post로 제출</h2>
+<form action="/post.html" method="post">
+    <p>
+        <label for ="postTitle"> 제목 :</label>
+        <input type="text" id="postTitle" name="title" value="제목입니다.">
+    </p>
+
+<p>
+<label for="postContents"> 내용 :</label>
+<textarea name="contents" id="postContents" cols="30" rows="10">
+    내용입니다.
+</textarea>
+</p>
+<p>
+    <button type="submit">제출</button>
+</p>
+
+<br><br>
+<h2>다양한인풋요소</h2>
+<ul>
+    <li>type=email : <input type="email"> </li>
+    <li>type = date : <input type="date" value="1998-12-21"></li>
+    <li>type = datetime-local: <input type="datetime-local" value="2026-04-15T11:16:58"></li>
+    <li>type = : <input type="week" name="weekValue" value="2026-W01"></li>
+    <li>type = : <input type="time"></li>
+    <li>type = file : <input type="file"></li>
+    <li>type = number : <input type="number" max="10" min="0"></li>
+    <li>type = range : <input type="range" max="10" min="0"></li>
+    <li>type = color : <input type="color" value="#ff00ff"></li>
+    <li>type = hidden(보이지 않지만 전송됨) : <input type="hidden" value="#ff00ff"></li>
+</ul>
+<hr>
+<h2>옵션이 있는 form요소 (checkbox , radio , select , datalist)</h2>
+    <ul>
+        <li>
+            <label>html<input type="checkbox" name="skills" id="" value="html"></label>,
+            <label>css<input type="checkbox" name="skills" id="" value="html"></label>,
+            <label>js<input type="checkbox" name="skills" id="" value="html"></label>,
+            <label>java<input type="checkbox" name="skills" id="" value="html" checked></label>,
+            <label>jdbc<input type="checkbox" name="skills" id="" value="html" checked></label>,
+            <label>oracle<input type="checkbox" name="skills" id="" value="html" checked></label>
+        </li>
+        <li>
+            <label>외국인<input type="radio" name="from" id="" value="foreigner"></label>
+            <label>내국인<input type="radio" name="from" id="" value="national"></label>
+        </li>
+        <li>
+            <select name="hobby">
+                <option value="">--취미를 선택하세요--</option>
+                <optgroup label="생산성">
+                    <option value="write">쓰기</option>
+                    <option value="run" selected>달리기</option>
+                    <option value="paint"> 그림 </option>
+                </optgroup>
+            </select>
+        </li>
+        <li>
+            <input type="text" list="searchList" placeholder="검색할 내용입력">
+            <datalist id="searchList">
+                <OPTION VALUE="말티즈"> 말티즈 </OPTION>
+                <OPTION VALUE="시츄"> 시츄 </OPTION>
+                <OPTION VALUE="비숑"> 비숑 </OPTION>
+
+            </datalist>
+        </li>
+
+    </ul>
+
+    <button>제출</button>
+</form>
+</body>
+</html>

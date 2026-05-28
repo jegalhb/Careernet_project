@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>Promise의 예외발생</title>
+</head>
+<body>
+<h1>Promise의 예외발생</h1>
+<script>
+    new Promise((resolve, reject) => {
+        const req = new XMLHttpRequest();
+        req.open('GET', `./data.json`);
+        req.send();
+        //주소가 틀린거는 오류가 아님; (NaN)
+        //오류인 상태인 404를 반환한다
+        req.onload = () => {
+            let statusCode = req.status;
+            if (statusCode === 200) {
+                resolve(JSON.parse(req.responseText));
+                //then()실행
+            }else {
+                reject(new Error(statusCode));
+                //catch()실행
+            }
+        }
+    }).then((arr)=>{
+        console.log("주소가 맞아유"+arr)
+        console.log(alert("주소가 맞아영"))
+    }).catch((err)=>{
+        console.log("catch해서발생:"+err.message)
+        console.log(alert("주소가 틀려용"))
+    }).finally(()=>{
+        console.log("then,catch 상관없이 무조건 실행되는 finally")
+    })
+</script>
+</body>
+</html>

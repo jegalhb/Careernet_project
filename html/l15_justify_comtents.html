@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>flex로 정렬하기</title>
+</head>
+<style>
+    body{
+        margin: 0; padding: 0;
+    }
+    #top_Nav{
+        background-color: black;
+        display: flex;
+        justify-content: center;
+        position: sticky;
+        top: 0;
+    }
+    #top_Nav>ul{
+        list-style: none;
+        padding-left: 0;
+        margin: 0;
+        display: flex;
+        justify-content: space-around;
+        width: 400px;
+        height: 5em;
+        align-items: center;
+    }
+    #top_Nav a{
+        color: white;
+        text-decoration: none;
+    }
+    #top_Nav>ul>li{
+        padding: .5em;
+    }
+    .sangdanVar{
+        text-align: center;
+    }
+    .sandanVarVar{
+        text-align: center;
+    }
+    /*}*/
+    /*#top Nav>ul>li{*/
+    /*    padding: .5em;*/
+    /*    display: inline-block;*/
+    /*    width: 20%;*/
+    /*    box-sizing: border-box;*/
+    /*    float: left;*/
+    /*}*/
+    /*#top Nav{*/
+    /*    width: 400px;*/
+    /*    margin: 0 auto;*/
+    /*}*/
+    /*#top Nav>ul::after{*/
+    /*    content: "";*/
+    /*    display: block;*/
+    /*    clear: left;*/
+    /*}*/
+</style>
+<body>
+<h1 class="sangdanVar">flex로 정렬하기</h1>
+<h2 class="sandanVarVar ">상단 고정 네비게이션 만들기 </h2>
+<nav id="top_Nav">
+    <ul>
+        <li><a href="">Home</a></li>
+        <li style="display: table-column "><a href="">스토어</a></li>
+        <li><a href="">Mac</a></li>
+        <li><a href="">IPad</a></li>
+        <li><a href="">IPone</a></li>
+        <li><a href="">Watch</a></li>
+    </ul>
+</nav>
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+</body>
+</html>

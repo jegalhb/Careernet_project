@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>로그인 페이지 만들기</title>
+    <style>
+        body {
+            background-color: #f5f6f7;
+            text-align: center;
+            font-family: "맑은 고딕", sans-serif;
+        }
+
+        .logo {
+            color: #03c75a;
+            font-size: 50px;
+            font-weight: bold;
+            margin-top: 100px;
+            margin-bottom: 30px;
+        }
+
+        .login-box {
+            width: 460px;
+            background-color: white;
+            border: 1px solid #dadada;
+            margin: 0 auto;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: #03c75a;
+            color: white;
+            border: none;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 10px;
+            border-radius: 6px;
+
+        }
+
+        .passkey-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: white;
+            color: #03c75a;
+            border: 1px solid #03c75a;
+            font-size: 16px;
+            margin-top: 20px;
+            border-radius: 6px;
+
+        }
+
+        .footer {
+            margin-top: 20px;
+            font-size: 13px;
+            color: #888;
+        }
+
+        .on_off:has(>input[type="checkbox"]:checked){
+            background-color: #03c75a;
+            color: white; padding: 1px 5px; border-radius: 10px;
+            font-size: 10px; font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="logo">JAVER</div>
+
+<div class="login-box">
+
+    <div style="display: table; width: calc(100% + 40px);
+     margin: -20px -20px 20px -20px;">
+        <div style="display: table-cell; width: 33.3%; padding: 15px; border: 1px solid #dadada;
+         border-top: none; border-left: none; font-weight: bold; color: #03c75a;">
+            ID/전화번호
+        </div>
+        <div style="display: table-cell; width: 33.3%; padding: 15px; border: 1px solid #dadada;
+         border-top: none; background-color: #f8f9fa; color: #777; font-size: 14px;">
+            일회용 번호
+        </div>
+        <div style="display: table-cell; width: 33.3%; padding: 15px; border: 1px solid #dadada;
+         border-top: none; border-right: none; background-color: #f8f9fa; color: #777;
+          font-size: 14px;">QR코드</div>
+    </div>
+
+    <form>
+        <div style="border: 1px solid #dadada; border-radius: 6px; text-align: left;
+         overflow: hidden; margin-bottom: 10px;">
+            <div style="padding: 10px 15px; border-bottom: 1px solid #f2f2f2;">
+
+                <div style="font-size: 12px; color: #8e8e8e; margin-bottom: 2px;">아이디 또는 전화번호</div>
+                <input type="text" value="아이디 또는 전화번호" style="border: none; width: 100%; outline: none; font-size: 16px; padding: 0;">
+            </div>
+            <div style="padding: 10px 15px;">
+                <div style="font-size: 12px; color: #8e8e8e; margin-bottom: 2px;">비밀번호</div>
+                <input type="password" value="" style="border: none; width: 100%; outline: none; font-size: 16px; padding: 0;">
+            </div>
+        </div>
+
+        <div style="display: flex; justify-content:
+         space-between;
+        align-items: center;
+        font-size: 13px;
+         margin-top: 15px;
+         margin-bottom: 15px;">
+            <div style="text-align: left;">
+                <input type="checkbox" id="keep" checked> <label for="keep" style="color: #666;">로그인 상태 유지</label>
+            </div>
+            <label class="on_off">
+                <input type="checkbox" id="remember" checked >
+                IP보안
+            </label>
+        </div>
+
+        <button type="button" class="login-btn">로그인</button>
+    </form>
+
+    <div style="position: relative; margin-top: 30px; border-top: 1px solid #eee;">
+        <div style="position: absolute; top: -10px; left: 50%; transform: translateX(-50%); background: white; padding: 0 10px; font-size: 12px; color: #888;">
+            지문 · 얼굴 인증을 설정했다면
+        </div>
+    </div>
+
+    <button type="button" class="passkey-btn">패스키 로그인</button>
+</div>
+
+<div class="footer">
+    비밀번호 찾기 | 아이디 찾기 | 회원가입
+</div>
+
+</body>
+</html>

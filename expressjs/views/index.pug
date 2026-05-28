@@ -1,0 +1,13 @@
+//index.pug
+
+html(lang='ko')
+    head
+        meta(charset='UTF-8')
+        title pug 홈
+    body
+        h1=title
+        hr
+        h2 colors 리스트출력
+        ul
+            each c in colors
+                li 색상 = #{c}

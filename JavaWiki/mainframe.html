@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Java Arena - 듀오링고 스타일</title>
+    <style>
+        :root {
+            --duo-green: #58cc02;
+            --duo-green-dark: #46a302;
+            --duo-blue: #1cb0f6;
+            --duo-blue-dark: #1899d6;
+            --duo-gray: #e5e5e5;
+            --duo-text: #4b4b4b;
+        }
+
+        body {
+            font-family: 'Malgun Gothic', sans-serif;
+            background-color: #fff;
+            color: var(--duo-text);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* 상단바 */
+        header {
+            width: 100%;
+            height: 70px;
+            border-bottom: 2px solid var(--duo-gray);
+            display: flex;
+            justify-content: center;
+            position: sticky;
+            top: 0;
+            background: white;
+            z-index: 100;
+        }
+
+        .nav-container {
+            width: 1000px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--duo-green);
+            letter-spacing: -1px;
+        }
+
+        /* 로드맵 컨테이너 */
+        .roadmap {
+            max-width: 600px;
+            width: 100%;
+            padding: 50px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+        }
+
+        /* 학습 유닛 (노드) */
+        .unit-node {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            transition: transform 0.2s;
+        }
+
+        .unit-node:hover {
+            transform: scale(1.05);
+        }
+
+        .circle {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background-color: var(--duo-green);
+            border-bottom: 8px solid var(--duo-green-dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 0 var(--duo-gray);
+        }
+
+        .circle i {
+            font-size: 40px;
+            color: white;
+        }
+
+        .unit-title {
+            margin-top: 12px;
+            font-weight: bold;
+            font-size: 18px;
+            color: var(--duo-text);
+        }
+
+        /* 지그재그 배치용 클래스 */
+        .pos-left { margin-right: 120px; }
+        .pos-right { margin-left: 120px; }
+
+        /* 비활성화 노드 */
+        .locked .circle {
+            background-color: var(--duo-gray);
+            border-bottom: 8px solid #afafaf;
+        }
+        .locked .unit-title { color: #afafaf; }
+
+        /* 하단 플로팅 메뉴 */
+        .bottom-nav {
+            position: fixed;
+            bottom: 30px;
+            background: white;
+            border: 2px solid var(--duo-gray);
+            border-radius: 20px;
+            padding: 10px 30px;
+            display: flex;
+            gap: 40px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .nav-item {
+            text-decoration: none;
+            color: #afafaf;
+            font-weight: bold;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 12px;
+        }
+
+        .nav-item.active { color: var(--duo-blue); }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="nav-container">
+        <div class="logo">JAVA ARENA</div>
+        <div class="stats">
+            <span style="color: #ff4b4b; font-weight: bold; margin-right: 15px;">❤️ 5</span>
+            <span style="color: #ffc800; font-weight: bold;">🔥 12</span>
+        </div>
+    </div>
+</header>
+
+<main class="roadmap">
+    <a href="#" class="unit-node">
+        <div class="circle">🌟</div>
+        <div class="unit-title">자바 기초 문법</div>
+    </a>
+
+    <a href="#" class="unit-node pos-right">
+        <div class="circle" style="background-color: var(--duo-blue); border-bottom-color: var(--duo-blue-dark);">☕</div>
+        <div class="unit-title">클래스와 객체</div>
+    </a>
+
+    <a href="#" class="unit-node pos-left">
+        <div class="circle">🏰</div>
+        <div class="unit-title">상속과 다형성</div>
+    </a>
+
+    <div class="unit-node locked">
+        <div class="circle">🔒</div>
+        <div class="unit-title">인터페이스 마스터</div>
+    </div>
+
+    <div class="unit-node pos-right locked">
+        <div class="circle">🔒</div>
+        <div class="unit-title">예외 처리</div>
+    </div>
+</main>
+
+<nav class="bottom-nav">
+    <a href="#" class="nav-item active">🏠<br>학습</a>
+    <a href="#" class="nav-item">🏆<br>랭킹</a>
+    <a href="#" class="nav-item">📚<br>위키</a>
+    <a href="#" class="nav-item">⚙️<br>설정</a>
+</nav>
+
+</body>
+</html>

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Java 지식 뱅크</title>
+    <style>
+        :root {
+            --primary-color: #0073aa;
+            --bg-color: #f4f7f6;
+            --text-color: #333;
+            --border-color: #ddd;
+        }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            color: var(--text-color);
+        }
+
+        header {
+            text-align: center;
+            padding: 1.5rem;
+            background: #fff;
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .container {
+            display: flex;
+            max-width: 1300px;
+            margin: 20px auto;
+            gap: 20px;
+            height: calc(100vh - 120px);
+            padding: 0 20px;
+        }
+
+        .list-section {
+            flex: 1;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            min-width: 350px;
+        }
+
+        .filter-bar {
+            padding: 15px;
+            background: #f8f9fa;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .filter-bar button {
+            padding: 6px 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            cursor: pointer;
+            background: #fff;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .filter-bar button:hover, .filter-bar button.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        #problem-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            overflow-y: auto;
+        }
+
+        #problem-list li {
+            padding: 18px 20px;
+            border-bottom: 1px solid #f1f1f1;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        #problem-list li:hover {
+            background-color: #f0f7ff;
+        }
+
+        .list-id { font-weight: bold; color: var(--primary-color); margin-right: 8px; font-size: 0.85rem; }
+        .list-title { font-size: 1rem; font-weight: 500; }
+        .list-cat { float: right; font-size: 0.75rem; background: #eee; padding: 2px 8px; border-radius: 10px; color: #666; }
+
+        .detail-section {
+            flex: 2;
+            background: #fff;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .detail-header {
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        .detail-header h2 { margin: 10px 0; font-size: 1.8rem; color: #111; }
+        .badge { background: var(--primary-color); color: white; padding: 4px 12px; border-radius: 4px; font-size: 0.8rem; }
+
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Fira Code', 'Courier New', monospace;
+            margin: 20px 0;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            position: relative;
+        }
+
+        .code-block::before {
+            content: "JAVA CODE";
+            position: absolute;
+            top: -10px;
+            left: 15px;
+            background: #444;
+            padding: 2px 10px;
+            font-size: 0.7rem;
+            border-radius: 4px;
+        }
+
+        .desc-line { margin-bottom: 12px; line-height: 1.7; font-size: 1.05rem; }
+        .placeholder { height: 100%; display: flex; align-items: center; justify-content: center; color: #aaa; text-align: center; }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #ccc; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #999; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1> Java Knowledge Bank</h1>
+    <p>JSON 비동기 통신(XMLHttpRequest) 데이터 로드 시스템</p>
+</header>
+
+<main class="container">
+    <section class="list-section">
+        <div class="filter-bar" id="filter-buttons">
+            <button class="active" data-category="전체">전체</button>
+            <button data-category="기초">기초</button>
+            <button data-category="중급">중급</button>
+            <button data-category="고급">고급</button>
+            <button data-category="메소드">메소드</button>
+        </div>
+        <ul id="problem-list">
+            <li> class="placeholder">데이터를 로딩 중입니다...</li>
+        </ul>
+    </section>
+
+    <section class="detail-section" id="detail-view">
+        <div class="placeholder">
+            <div>
+                <img src="https://cdn-icons-png.flaticon.com/512/226/226777.png" width="80" style="opacity: 0.2; margin-bottom: 20px;"><br>
+                좌측 리스트에서 문제를 선택하면<br>비동기 통신으로 상세 설명을 불러옵니다.
+            </div>
+        </div>
+    </section>
+</main>
+
+<script>
+    let allData = [];
+
+    function loadJSON() {
+        const xhr = new XMLHttpRequest();
+        const url = "../data.json";
+
+        xhr.open("GET", url, true);
+
+        xhr.onreadystatechange = function () {
+            if (xhr.readyState === 4) {
+                if (xhr.status === 200) {
+                    try {
+                        allData = JSON.parse(xhr.responseText);
+                        renderList(allData);
+                    } catch (e) {
+                        document.getElementById('problem-list').innerHTML =
+                            `<div class="placeholder" style="color:red">JSON 파싱 에러: 파일 형식을 확인하세요.</div>`;
+                    }
+                } else {
+                    document.getElementById('problem-list').innerHTML =
+                        `<div class="placeholder" style="color:red">데이터 로드 실패 (Status: ${xhr.status})<br>파일명과 대소문자를 확인해 주세요.</div>`;
+                }
+            }
+        };
+        xhr.send();
+    }
+
+    function renderList(data) {
+        const listElement = document.getElementById('problem-list');
+        listElement.innerHTML = '';
+
+        if (data.length === 0) {
+            listElement.innerHTML = '<div class="placeholder">해당 카테고리의 데이터가 없습니다.</div>';
+            return;
+        }
+
+        data.forEach(item => {
+            const li = document.createElement('li');
+            li.innerHTML = `
+                <span class="list-id">${item.id}</span>
+                <span class="list-title">${item.title}</span>
+                <span class="list-cat">${item.category}</span>
+            `;
+            li.addEventListener ("click", () => showDetail(item.id));
+            listElement.appendChild(li);
+        });
+    }
+
+    function filterCategory(category, btn) {
+        const buttons = document.querySelectorAll('#filter-buttons button');
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        if (category === '전체') {
+            renderList(allData);
+        } else {
+            const filtered = allData.filter(item => item.category === category);
+            renderList(filtered);
+        }
+    }
+    function setupFilterBtn() {
+        const buttons = document.querySelectorAll('#filter-buttons button');
+
+        buttons.forEach(button => {
+            button.addEventListener('click',function () {
+                filterCategory(this.dataset.category,this);
+            });
+        });
+    }
+
+
+    function showDetail(id) {
+        const detailView = document.getElementById('detail-view');
+        const selected = allData.find(item => item.id === id);
+
+        if (!selected) return;
+
+        let html = `
+            <div class="detail-header">
+                <span class="badge">${selected.category}</span>
+                <h2>${selected.title}</h2>
+                <small style="color:#999">ID: ${selected.id}</small>
+            </div>
+            <div class="detail-body">
+        `;
+
+        selected.descriptionLines.forEach(line => {
+            if (line.includes("[코드]")) {
+                const code = line.replace("[코드]", "").trim();
+                html += `<div class="code-block">${code}</div>`;
+            } else {
+                html += `<p class="desc-line">${line}</p>`;
+            }
+        });
+
+        html += `</div>`;
+        detailView.innerHTML = html;
+
+        if(window.innerWidth < 768) {
+            detailView.scrollIntoView({ behavior: 'smooth' });
+        }
+    }
+
+    window.onload = function (){
+        setupFilterBtn();
+        loadJSON();
+    };
+</script>
+
+</body>
+</html>

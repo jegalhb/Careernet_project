@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>fixed 와 viewport 에 대하여 알아보자!!!!!!!!!!!!!!!!!!!!!!!</title>
+</head>
+<body>
+<h1>fixed 와 viewport 에 대하여 알아보자!!!!!!!!!!!!!!!!!!!!!!!</h1>
+<div
+style="height: 3000px; background-color: khaki;">
+<div
+style="background-color: red; width: 50vw; height: 50vh;"
+>box</div>
+  <div style="position: fixed; top:0; background-color: black; color: white">
+    +
+  </div>
+</div>
+<style>
+  .circle_btn{
+    background-color: black; color: white; width: 4rem ; height: 4rem; line-height: 4rem;
+    text-align: center; font-size: 3rem;
+    border-radius: 50%;
+  }
+/*  상태를 나타내는 선택자 의사클래스 */
+  .circle_btn:hover{
+    background-color: #5c4141;
+  }
+  circle.circle_btn:active{
+    background-color: #333;
+    color: black;
+  }
+</style>
+<!--absolute : 문서 중심의 위치 , fixed : view 중심의 위치 고정 -->
+<div class="circle_btn" style="position: fixed; bottom: 2rem; right: 2rem">
+  +
+</div>
+</body>
+</html>

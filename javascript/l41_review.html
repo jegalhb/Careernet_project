@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>계산된 스타일,이벤트 전파, 객체복사,노드 추가</title>
+</head>
+<body>
+<h1>계산된 스타일,객체복사,이벤트 전파,노드 추가</h1>
+<h2>js style vs computedStyle</h2>
+<div id = "ex1" style="width: 50%; color: red">예제 1</div>
+<script>
+    //요소,style == 요소에 작성한 스타일
+    console.log("ex1의 너비",ex1.style.width)
+    console.log("ex1의 폰트색",ex1.style.color)
+
+    //ComputedStyle == 브라우저가 출력하고 있는 노드개체의 실제 스타일
+    // 보통 크기는 px단위
+    let ex1Width=window.getComputedStyle(ex1).width;
+    let ex1color=window.getComputedStyle(ex1).color;
+    console.log(ex1Width)
+    console.log(ex1color)
+</script>
+<hr>
+<h2>객체의 복사와 스타일 적용</h2>
+<div id = "ex2"> 예제 2</div>
+<div id = "ex3"> 예제 2</div>
+<script>
+    ex2.style.color="blue";
+    ex2.style.backgroundColor="lightblue";
+    ex2.style.height= "3em"
+    ex2.style.lheight= "3em"
+
+    Object.assign(ex3.style,{
+        color:"red",
+        border : "1px solid",
+        height: "4em",
+        textAlign: "center"
+    });
+
+    let o = {a:10}
+    let o2 = {b:20}
+    let o3 = {c:30}
+    Object.assign(o,o2,o3);
+    console.log(o)
+
+    let o4 = {...o,...o2,...o3}
+    console.log(o4)
+    //js의 모든 객체 복사는 얕은 복사만 가능
+    let obj = {user:{user:"제갈"},age:27};
+    let obj2 = {};
+    Object.assign(obj2, obj)
+    obj.age = 28;
+    obj.user.name="경만코딩"
+    console.log(obj)
+    console.log(obj2)
+</script>
+<hr>
+<h2>이벤트 전파와 캡처링 버블링</h2>
+<p>캡쳐링 : 이벤트가 발생한 노드 개체를 찾으러 가는것</p>
+<p>버블링 : 이벤트가 발생한 노드 개체를 찾은 후 되돌아 가서 부모에게 보고</p>
+<table id = "ex5" border="1">
+    <tr>
+        <td>01</td>
+        <td>02</td>
+        <td>03</td>
+    </tr>
+    <tr>
+        <td>04</td>
+        <td>05</td>
+        <td>06</td>
+    </tr>
+</table>
+<script>
+    const ex5 = document.getElementById("ex5")
+    console.log(ex5)
+    ex5.addEventListener("click" , (e)=>{
+        let target = e.target; // 이벤트가 발생한 요소
+        let el = e.currentTarget; // 이벤트를 정의한 요소
+        console.log(target)
+        console.log(el)
+    })
+</script>
+<hr>
+<table id = "ex6" border="1">
+    <tr>
+        <td>01</td>
+        <td>02</td>
+        <td>03</td>
+    </tr>
+    <tr>
+        <td>04</td>
+        <td>05</td>
+        <td>06</td>
+    </tr>
+</table>
+<script>
+    const ex6 = document.querySelector("#ex6");
+    // const ex6tr = ex6.querySelectorAll("tr");
+    const ex6TrArr = document.querySelectorAll("#ex6>tbody>tr");
+    const ex6TdArr = ex6.querySelectorAll("td");
+
+    ex6.addEventListener("click",()=>{
+        alert("ex6 테이블이에오")
+    })
+    ex6TrArr.forEach((tr)=>{
+        tr.addEventListener("click",()=>{
+            alert("ex6의 tr이에오")
+        })
+    })
+    // ex6TdArr.forEach((td)=>{
+    //     td.addEventListener("click",()=>{
+    //         alert(i+"번째 td야~")
+    //         // e.stopPropagation();
+    //     })
+    // })
+    // 이벤트를 찾으러 가는 캡처링에서 이벤트 정의
+    ex6.addEventListener("click",()=>{
+        alert("캡쳐링때 실행되는 tr이야~")
+    },true)
+    ex6TrArr.forEach((tr)=>{
+        tr.addEventListener("click",()=>{
+            alert("캡쳐링때 실행되는 td이야~")
+        },{capture:true})
+    })
+</script>
+<style>
+    #ex7{background-color: burlywood}
+    #ex8{background-color: mediumspringgreen; padding: 1em}
+</style>
+<hr>
+<b id ="ex7">예제7</b>
+<hr>
+<button id = "moveBtn">예제 7을 예제 8로 이동</button>
+<hr>
+<div id = "ex8">예제8</div>
+<hr>
+<script>
+    moveBtn.addEventListener("click",()=>{
+        // ex8.append(ex7)
+        ex8.prepend(ex7)
+    });
+    // moveBtn.addEventListener("click",()=>{
+    //     ex7.append(ex8)
+    // })
+</script>
+<hr>
+<div id = "ex9">
+    <b>예제9</b>
+</div>
+<script>
+    const ex9 = document.getElementById("ex9");
+    console.log(ex9.innerHTML); // 자식요소를 문자열로 반환
+    console.log(ex9.innerText); // 자식요소를 텍스트로 반환
+    console.log(ex9.textContent); // 자식요소 중 숨겨진 텍스트 노드 포함 반환
+    ex9.innerText="<i>바뀐 ex9</i>"
+    ex9.innerHTML="<i>바뀐 ex9</i>"
+    //insert AdjacentElement 특정 위치에 요소를 문자열로 추가 ㄷㄷ
+    ex9.insertAdjacentHTML("afterbegin", "<b onclick='this.remove()'>자식 앞 추가<b/> ")
+    ex9.insertAdjacentHTML("beforeend", "<b>자식 뒤 추가<b/> ")
+    ex9.insertAdjacentHTML("beforebegin", "<b>형제 앞 추가<b/> ")
+    ex9.insertAdjacentHTML("afterend", "<b>형제 뒤 추가<b/> ")
+    // 파싱 자체가 연산복잡하고 오류를 동반하기에 추천하지 않음
+</script>
+<hr>
+<div id = "ex10"
+     style="height: 3em; line-height: 3em; padding: 1em; background-color: lavender;">
+    <b>예제 10</b>
+</div>
+<script>
+    //노드개체를 직접 만들어서 추가
+    function createINode(text="추가"){
+        const iNode=document.createElement("i");
+        // iNode.innerText = "추가";
+        const textNode = document.createTextNode(text);
+        iNode.append(textNode)
+
+        Object.assign(iNode.style,{
+            color:"red",fontSize:"2em"})
+
+        console.log(iNode)
+        iNode.addEventListener("click",(e)=>{
+            // iNode.remove();
+            e.currentTarget.remove();
+        })
+        return iNode;
+    }
+    ex10.prepend(createINode(" 자식앞 "))
+    ex10.append(createINode(" 자식뒤 "))
+    ex10.before(createINode(" 형제 앞 "))
+    ex10.after(createINode(" 형제 뒤 "))
+</script>
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+</body>
+</html>

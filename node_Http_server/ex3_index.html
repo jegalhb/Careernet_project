@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>home</title>
+</head>
+<body>
+<h1>서버에서 html 파일 읽어서 응답하기!</h1>
+<h2>요청정보</h2>
+<ol>
+    <li>url : 요청하는 리소스 위치</li>
+    <li>method: 요청하는 방식(get , post )</li>
+    <li>해더정보 : 요청하는 클라이언트의 메타정보</li>
+    <li>파라미터(쿼리스트링) 동적리소스에 대한 데이터</li>
+</ol>
+<h2></h2>
+
+<li><a href="./users">유저정보 조회</a></li>
+<li><a href="./sum.do?a=111&b=222">
+    sum.do(111,222), ./sum.do?a=111&b=222 == 파라미터 처리
+</a></li>
+<li>
+    <form action="./sum.do" method="get">
+        <label>a: <input type="number" name = "a" aria-setsize="2"></label>
+        <label>b: <input type="number" name = "b"></label>
+        <button>a+b</button>
+    </form>
+</li>
+</body>
+</html>

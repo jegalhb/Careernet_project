@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>블럭요소 vs 인라인요소</title>
+</head>
+<body>
+<h1>제목 블럭요소</h1>
+<p>내부에 자식으로 블럭을 두지 않는 블럭요소</p>
+<div>
+    div 블럭요소 (레이아웃을 구성하기 때문에 자식 블럭 작성가능)
+</div>
+<span>아무것도 없는 인라인요소</span>
+<b>인라인</b>
+<strong>인라인</strong>
+<i>인라인</i>
+<em>인라인</em>
+<label for="userName">인라인</label>
+<input type="text" id="userName">
+<!--alt 는 웹 접근성-->
+<img src="/src/img/images.webp" alt="고양이" width="48" height="48">
+<hr>
+<h2>블럭 vs 인라인 너비 높이</h2>
+<p>블럭은 가로의 크기를 지정해서 가로를 가득 채워야 하기 때문에 남은 공간을 마진으로 사용</p>
+<div style="width: 200px;height: 200px;background-color: gray;">
+    너비200px
+    높이200px
+</div>
+<div style="display: inline-block; width: 200px;height: 200px;background-color: gray;">
+    너비200px
+    높이200px
+</div>
+
+<span>임의의 인라인</span>
+<hr>
+<p>인라인 요소는 너비 높이가 컨텐츠의 크기를 지정할 수 없다.</p>
+<p>인라인 블럭은 너비높이를 가질 수 있는 인라인 요소다. (box모델)ㅣ</p>
+<span style="width: 200px; height: 200px;  background-color: red;">텍스트</span>
+<span style="display: inline-block; width: 200px; height: 200px;  background-color: red;">텍스트</span>
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+
+</body>
+</html>

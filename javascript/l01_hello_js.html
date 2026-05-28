@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>js 시작하자!!</title>
+</head>
+<body>
+<h1 id = title>js 시작하자!!</h1>
+<h2>script 실행 순서와 DOM Tree</h2>
+<ul>
+    <li>html 문서를 읽어서 개체로 생성한다</li>
+    <li>문서에 스크립트가 포함이 되어 있다면 개체로 만들지 않고 js(크롬의 엔진은 v8) 엔진이 실행된다.</li>
+    <li>만약에 요소를 노드개체로 생성할 때 id가 있다면, 스크립트에서 사용할 식별자(변수)를 생성한다</li>
+</ul>
+<script>
+// 주석, 스크립트 내부!
+console.log("안녀어엉");
+//System.out.print(안녕과 같다)
+//내부에 title이라는 변수가 하나 생김! 사용도 가능
+console.log(title);
+title.onclick = function (){
+    title.style.color = "red";
+}
+console.log(exBox); // ex박스는 스크립트 보다 나중에 생성되기에 존재하지 않음
+</script>
+<div id="exBox"></div>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>변수에 대해 알아보자</title>
+    <script SRC="l03_variable.js" defer></script>
+</head>
+<body>
+<h1>변수에 대해 알아보자</h1>
+<ul>
+    <li>변수: 재사용하기 위한 데이터를 담는 그릇 (식별자)</li>
+    <li>let 식별자 : 변수 생성(선언, 같은 이름의 식별자를 2번 선언할 수 없다.)</li>
+    <li>변수 특징 : 변수는 다른 데이터를 참조할 수 있다.</li>
+    <li>변수 선언(생성) 이전에 사용 불가 == 절차적 언어.</li>
+    <li></li>
+</ul>
+<h2>변하지 않는 수 "상수" == constant</h2>
+<p>변수와 특징이 같은데 처음 선언할 때 대입한 데이터를 바꾸지 못한다.</p>
+<p>//const c; 상수는 처음에 데이터를 꼭 대입해야한다</p>
+<script>
+    console.log("안녕")
+    const c = "상수입니다."
+    console.log(c)
+    // c = "상수일까요?"  상수 참조 오류 발생
+    // console.log(a) // defer은 스크립트가 전부 완료 된 후 이후 작동하기에 a를 찾을 수 없음
+    // 오류발생
+</script>
+</body>
+</html>

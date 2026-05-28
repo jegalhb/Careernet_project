@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>scope를 무시하는 오래된 변수 var</title>
+</head>
+<body>
+<h1>scope를 무시하는 오래된 변수 var</h1>
+<script>
+    {
+        {
+            {
+                var a = "var a 입니다";
+                // let i = "let i입니다";
+            }
+        }
+    }
+    console.log(a) // 자식에 선언되어도 전역에 선언된거와 같음 ㄷㄷ
+    // console.log(i)
+
+
+    var b ="전역 var b"
+    let c = "전역 let c"
+    {
+        var  b = "지역 var b"
+        let c = " 지역 let c"
+    }
+
+    console.log(c) // 지역 전역 구분을 함! scope가 명확함 ㄷㄷ
+    console.log(b) // var은 지역 전역 구분하지 않는다 ㄷㄷ
+
+    var d = 10;
+    var d = 20;
+    var d = 30;
+    // var 은 선언식 (식별자 생성이 없음)이 존재하지 않음
+    // let b = 10;
+    // let b = 20;
+
+    // js 실행컨텍스트가 js 코드를 실행하기 전에 var이 존재하는지 먼저 찾아봄
+    // 만약 있다면 var를 전역 식별자(브라우저 window의 필드)로 선언함
+    // hoisting현상이 발생 == 최상단에서 var로 끌어당겨서 맨위로 올림
+    console.log(f)
+    var f = 3.33;
+    console.log(f);
+    console.log(window.f)
+
+    // 변수는 데이터를 재사용하는 것
+    // 함수는 실행할 목록을 재사용하는 것
+    // sum이라는 이름의 함수 식별자 생성!
+    // 함수 또한, hoisting으로 식별자가 전역에서 선언됨
+    console.log(sum(1000000,200))
+    function sum(a,b){
+        return a+b;
+    }
+    console.log(sum(100,200000))
+
+</script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>animation 속성으로 복잡한 애니메이션을 만들어보자</title>
+    <style>
+        .box{
+            width: 6em;
+            height: 6em;
+            border: 2px solid darkolivegreen;
+            background-color: lightgreen;
+
+        }
+        .ex1:hover{
+            animation-name: move-box ;
+            animation-duration: 5s ;
+            animation-timing-function: ease-in-out;
+
+        }
+        @keyframes move-box {
+            20%{
+                background-color: red;
+                transform: rotate(3600deg);
+            }
+            40%{
+                background-color: blue;
+                transform: translateX(100%) ;
+
+            }
+            60%{
+                transform: translateY(150%) ;
+                background-color: purple;
+            }
+            100%{
+                transition-timing-function: ease-in-out;
+                transform: rotate(1800deg);
+                background-color: black;
+            }
+        }
+        .wrap:hover>.ex2{
+            animation: ex2-ani 2s linear;
+            animation-delay: 2s;
+            animation-iteration-count: infinite;
+            /*animation-fill-mode: forwards;*/
+        }
+        @keyframes ex2-ani {
+            0%{
+                transform: translateX(1em);
+                background-color: white;
+            }
+            100%{
+                transform: translate(calc(100vw - 6em)) ;
+                background-color: black;
+            }
+        }
+
+    </style>
+</head>
+<body>
+<h1>animation 속성으로 복잡한 애니메이션을 만들어보자</h1>
+<div class="wrap">
+    <div class="box ex1"></div>
+</div>
+<h2>animation-fill-mode로 에니메이션의 시작과 종료를 지정</h2>
+<div class="wrap">
+    <div class="box ex2"></div>
+    <div style="animation-fill-mode:forwards" class="box ex2">forwards</div>
+    <div style="animation-fill-mode: backwards" class="box ex2">backwards</div>
+    <div style="animation-fill-mode: both" class="box ex2">both</div>
+</div>
+<h2>animation-direction 으로 방향을 지정하자!</h2>
+<div class="wrap">
+    <div class="box ex2"></div>
+    <div style="animation-direction: reverse" class="box ex2">reverse</div>
+    <div style="animation-direction: alternate" class="box ex2">alternate</div>
+    <div style="animation-direction: alternate-reverse" class="box ex2">alternate-reverse</div>
+</div>
+
+
+
+
+</body>
+</html>

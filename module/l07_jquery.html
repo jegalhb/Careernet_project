@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>jquery 기초!</title>
+    <script src="https://cdn.jsdelivr.net/npm/jquery@4.0.0/dist/jquery.js"></script>
+</head>
+<body>
+<h1>jquery 기초!</h1>
+<button id="btn1"> 버튼 1 </button>
+<ul id="ex1">
+    <li>01</li>
+    <li>02</li>
+    <li>03</li>
+    <li>04</li>
+    <li>05</li>
+</ul>
+<hr style="border: 1px solid black;">
+
+<ul id="ex2">
+    <li>01</li>
+    <li>02</li>
+    <li>03</li>
+    <li>04</li>
+    <li>05</li>
+</ul>
+<script>
+    const re = /\d{3}-\d{3}-\d{4}/;
+
+    let result = re.test("010-123-4567");
+    console.log(result)
+
+    let result2 = re.test("010-4927-9412")
+    console.log(result2)
+
+    console.log(re.exec("010-123-4567"))
+    console.log(re.exec("010-4927-9412"))
+
+
+
+    const btn1 = document.getElementById("btn1")
+    console.log(btn1)
+    const jBtn1= ($("#btn1"))
+    console.log(jBtn1)
+
+    const ex1Lis=(document.querySelectorAll("#ex1 li"));
+    ex1Lis.forEach((li)=>{
+        li.innerText="잘가용"
+    })
+    //jquery의 가장 큰 장점은 반복문이 없이 배열탐색 작업을 할 수 있다는 것
+    const lis=$("#ex2>li");
+
+    console.log(lis)
+
+    lis.text("안녕")
+    // lis.text((i,li)=>{
+    //     console.log($(lis.get(i)).text(li+"안녕!"))
+    // })
+    ex1Lis.forEach((li,i)=>{
+        addEventListener("click",()=>{
+            li.style.color="red"
+        })
+    })
+    lis.on("click",function (e){
+        console.log(e);
+        $(e.currentTarget).css("color","blue","background-color","blue")
+    })
+</script>
+</body>
+</html>

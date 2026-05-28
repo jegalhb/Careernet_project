@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>한줄의 레이아웃을 flex로 정렬하자!</title>
+    <style>
+        ul{
+            list-style: none;
+            padding:1em;
+            margin: 0;
+            display: flex;
+            background-color: lightblue;
+            /*flex-direction: column;*/
+            flex-direction: row;
+        }
+        li{
+            /*float: left;*/
+            display: flex;
+            background-color: lightyellow;
+            padding: 1em;
+            border: 1px solid;
+            /*width: 20%;*/
+            flex-grow: 1;
+        }
+        li:nth-child(3){
+            flex-grow: 2;
+        }
+    </style>
+</head>
+<body>
+<h1>한줄의 레이아웃을 flex로 정렬하자!</h1>
+<ul>
+    <li>01</li>
+    <li>02</li>
+    <li>03</li>
+    <li>04</li>
+    <li>05</li>
+</ul>
+</body>
+</html>

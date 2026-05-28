@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>Java Wiki - 회원가입</title>
+    <style>
+        /* 로그인 페이지와 동일한 스타일 사용 (유지보수 용이) */
+        body { font-family: 'Pretendard', sans-serif; background: #f0f2f5; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .reg-container { background: white; padding: 40px; border-radius: 12px; width: 100%; max-width: 420px; text-align: center; }
+        .logo { font-size: 2rem; font-weight: 800; color: #4338ca; text-decoration: none; display: block; margin-bottom: 30px; }
+        input { width: 100%; padding: 14px; margin-bottom: 12px; border: 1px solid #ddd; border-radius: 8px; }
+        .btn-submit { width: 100%; padding: 14px; background: #10b981; color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; }
+        .footer-links { margin-top: 20px; font-size: 0.9rem; color: #666; }
+    </style>
+</head>
+<body>
+
+<div class="reg-container">
+    <a href="JavaWikiHome.html" class="logo">JavaWiki</a>
+    <h2 style="margin-bottom: 20px;">회원가입</h2>
+
+    <form onsubmit="alert('가입이 완료되었습니다! 로그인해 주세요.'); location.href='JavaWikiLogin.html'; return false;">
+        <input type="text" placeholder="사용할 아이디" required minlength="4" maxlength="12" pattern="^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])[A-Za-z0-9]{4,12}$" >
+        <input type="email" placeholder="이메일 주소" required>
+        <input type="password" placeholder="비밀번호 설정" required maxlength="12" minlength="4" pattern="^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[!@#$%^&*])[A-Za-z0-9!@#$%^&*]{8,20}$">
+        <input type="password" placeholder="비밀번호 확인" required maxlength="12" minlength="4" pattern="^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[!@#$%^&*])[A-Za-z0-9!@#$%^&*]{8,20}$">
+        <button type="submit" class="btn-submit">가입하기</button>
+    </form>
+
+    <div class="footer-links">
+        이미 계정이 있나요? <a href="JavaWikiLogin.html" style="color:#4338ca; font-weight:600; text-decoration:none;">로그인</a>
+    </div>
+</div>
+
+</body>
+</html>

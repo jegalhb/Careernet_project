@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>블럭요소의 박스모델</title>
+</head>
+<body>
+<h1>블럭요소의 박스모델</h1>
+<ul>
+    <li>width * height 컨텐츠 영역(content-box)</li>
+    <li>padding 컨텐츠 영역의 여유공간</li>
+    <li>border 컨텐츠의 테두리 영역(border-box)</li>
+    <li>margin 컨텐츠에 접근할 수 없게 하는 경계</li>
+    <li>**outline 문신처럼 테두리 작성(박스모델에서 제외, 크기에서 제외되기 때문)</li>
+</ul>
+<style>
+.box {
+    width: 10em;
+    height: 10em;
+    color: red;
+    background-color: pink;
+    /*border-top-width: 4px;*/
+    /*border-top-style: dotted;*/
+    /*border-color: blue;*/
+/*    short-cut width,style,color*/
+    border:4px dotted blue;
+    /*시계방향으로 진행됨*/
+    border-width: 2px 4px 7px 9px ;
+    border-width: 10px 5px ;
+    border-width: 10px 5px 8px ;
+    padding: 1em 2em 3em 4em ;
+/*    display block 만 margin auto를 가짐*/
+    margin : 2em auto 4em auto;
+    box-sizing: border-box;
+    /*overflow: hidden;*/
+    /*overflow: visible;*/
+    overflow-y: scroll;
+    border-radius: 1em;
+    /*border-radius: 50%;*/
+
+
+}
+</style>
+
+<hr>
+<div class="box">
+    /*border-top-width: 4px;*/
+    /*border-top-style: dotted;*/
+    /*border-color: blue;*/
+</div>
+</body>
+</html>

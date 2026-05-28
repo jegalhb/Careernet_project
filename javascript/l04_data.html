@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>자바 스크립트의 데이터</title>
+</head>
+<body>
+<h1>자바 스크립트의 데이터</h1>
+<script>
+    // 수로된 데이터 == 정수 , 실수
+    a=10;
+
+    let i = 10;
+    console.log(10);
+    console.log(i==10.0);
+    console.log(typeof 10)
+    console.log(typeof 10.0)
+    console.log(i/3)
+    // console.log(a===10.0);
+
+    // string 문자열 but 문자는 없다
+    let c ="ABC";
+    c ='ABC';
+    c =`ABC`; // 템플릿 리터럴
+    c = 'A' + i+ 'BC';
+    console.log(c)
+    c=`AB${i}C`;
+    console.log(c)
+    c= "안녕하세요\n" +
+        "최경민 강사입니다아~"+
+        "자바스크립트 수업이에오";
+    console.log(c)
+    c=`안녕!
+    템플릿 리터럴이에오
+    난 라인개행을 맘대로 써버려`
+    console.log(c)
+
+    // ===(타입까지 같은가) , !==(타입까지 다른가) , == >= <= > <
+    let b = true;
+    // b=false;
+    b=('사과' == `사과`);
+    console.log(b)
+    console.log('"사과 == 사과"',b)
+    console.log("'10'==10" , ("10" == 10))
+    // == 비교연산의 결과가 false면 둘중에 한개를 형변환 함
+    // 같으 타입으로 형변환 후 비교를 하는 것
+    console.log("'10'===10" , ("10" === 10))
+    // === 완전동등비교연산 , 형변환 없이 2개가 같은지 물어보는 것
+    let n = null; // 비어있다 칭하는 명시적 타입
+    console.log(n);
+    console.log(n + 'hello');
+    console.log(n + 10);
+    console.log(n === 0);
+    console.log(n===null);
+
+    let u; // undefined 정의되지 않은 상태
+    console.log(u);
+    console.log(u+'ㅎㅇㅎㅇ');
+    console.log(u+15); // NaN Not a Number
+    // Null -> 0 으로 형변환 가능
+    // undefined -> 으로 형변환 불가능
+    console.log("10" -1);
+    console.log("십" -1);
+    // 문자열 "십"은 수가 될 수 없다 == NaN
+
+
+
+</script>
+</body>
+</html>

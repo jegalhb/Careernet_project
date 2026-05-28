@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>요소와 속성 ㄷㄷ</title>
+</head>
+<body>
+<h1 style="color:blue;text-decoration: underline">
+    요소와 속성
+</h1>
+<h2>input 요소와 속성</h2>
+<p>속성은 요소의 상태를 변경한다.</p>
+<ul>
+    <li>text(default)<input type="text"></li>
+    <li>value="1234":<input value="1234"></li>
+
+    <li>
+        <label>
+            password<input type="password">
+        </label>
+    </li>
+
+    <li>checkbox
+        <input type="checkbox" name="hobby" value="그림">
+        <input type="checkbox" name="hobby" value="노래">
+        <input type="checkbox" name="hobby" value="쇼핑">
+    </li>
+    <li>radio
+        <div><input type="radio" name="gender" value="남자">
+        <input type="radio" name="gender" value="여자"> </div>
+    </li>
+    <li><input type="color">
+    <li><input type="color" value="#FFFFFF">
+    <li><input type="color" value="#F00">
+    <li><input type="color" value="#00F">
+    </li>
+    <li>
+        <input id="button1" type="button" value="버튼">
+        <script>
+            const button1 = document.querySelector("#button1");
+            button1.addEventListener("click", (e) => {
+
+                alert('버튼 클릭됨');
+                console.log('hi');
+            })
+        </script>
+        <input type="submit" value="제출">
+        <input type="reset" value="초기화">
+    </li>
+    <li><input type="text"></li>
+    <li>
+        <button type="reset" value="제출"></button>
+        <button type="reset" value="초기화"></button>
+        <button type="button" value="버튼"></button>
+        <button type="button">버튼</button>
+    </li>
+    <h2> img 태그와 속성</h2>
+    <p>
+        <img src="/aa" alt="없음">
+        <img src="/src/img/img.png" style="width: 900px"  alt="강아지">
+        <img src="/src/img/img.png" width="180" height="225" alt="강아지">
+        <img src="/src/img/img.png" width="225" height="225" alt="강아지">
+        <img src="/src/img/img.png" width="225" height="225" alt="강아지">
+        <img src="/src/img/img.png" width="225" height="225" alt="강아지">
+    </p>
+    <video controls style="width: 800px">
+
+        <source src="/src/vdo/KakaoTalk_20260413_143528333.mp4" type="video/mp4">
+    </video>
+</ul>
+    <ol>
+        <li>첫번째</li>
+        <li>두번째</li>
+    </ol>
+    <div style="display: flex; align-items: center; justify-content: center">
+        <details>
+            <summary>상세 정보</summary>
+            상세한 정보들
+        </details>
+    </div>
+<div>
+    <form>
+        <label>아이디<input type="text"></label>
+    </form>
+</div>
+<table>
+    <thead>
+    <tr><th>이름</th><th>나이</th></tr>
+    </thead>
+    <tbody>
+    <tr>
+        <td>John</td><td>29</td>
+    </tr>
+    <tr>
+        <td>Mary</td><td>26</td>
+    </tr>
+    <tr>
+        <td>밍</td><td>밍밍</td>
+    </tr>
+    </tbody>
+</table>
+<a href="https://naver.com">naver link
+</a>
+</body>
+</html>

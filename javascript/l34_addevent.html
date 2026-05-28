@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>addevent 한개의 요소에 복수의 이벤트 정의</title>
+</head>
+<body>
+<h1 id ="title">addevent 한개의 요소에 복수의 이벤트 정의</h1>
+<script>
+    const title = document.getElementById("title");
+    const clickHandler1 = function (e){
+        e.target.style.backgroundColor = "blue"
+    }
+    const clickHandler2 = function (e){
+        e.target.style.color = "red"
+    }
+    // title.onclick = clickHandler1;
+    // title.onclick = clickHandler2;
+    // 요소에 직접 이벤트를 적용하면 한개만 적용된다.
+    // title.onclick=function (e){
+    //     clickHandler1(e);
+    //     clickHandler2(e)
+    // } 여러 이벤트를 실행하는 방식으로 정의하면 복수의 함수를 정의할 수 있음
+    title.addEventListener("click",clickHandler1)
+    title.addEventListener("click",clickHandler2)
+</script>
+</body>
+</html>

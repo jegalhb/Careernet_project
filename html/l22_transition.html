@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>트랜지션으로 애니메이션만들기</title>
+    <style>
+        .box{
+            width:  5em;
+            height: 5em;
+            padding: 1em;
+            margin: 1em;
+            border: 1px solid hotpink;
+            background-color: pink;
+            transition:delay 1s;
+            transition-duration: 1000ms;
+            transition-property: all;
+            transition-timing-function: cubic-bezier(0,2.17,1,-1.1);
+        }
+        .box:hover{
+            /*width: 6em;*/
+            /*height: 6em;*/
+            transform: scale(1.2);
+            transform-origin: bottom right;
+            background-color: hotpink;
+        }
+        .box:active{
+            background-color: gray;
+
+        }
+        .ex1:active{
+            background-color: #ff0082;
+        }
+        .ex2:active{
+            transition: 1s linear all;
+            position: relative;
+            left: 0;
+        }
+        .wrap:hover>.ex2{
+            left: 500px;
+        }
+        .ex3{
+            transition: 1s linear all;
+        }
+        .wrap:hover>.ex3{
+            transform: translate(500px) rotate(500deg);
+        }
+    </style>
+</head>
+<body>
+<h1>트랜지션으로 애니메이션만들기</h1>
+<div>
+    <div class="box"></div>
+</div>
+<hr>
+<hr>
+<div class="box ex1"></div>
+<hr>
+<div class="wrap">
+<div class="box ex2"> 이동</div>
+    <div class="box ex3">translate 이동</div>
+</div>
+<hr>
+<h2>세로로 늘어나는 메뉴바</h2>
+<style>
+    #menuBar{
+        display: flex;
+        background-color: darkseagreen;
+        /*transform: scaleY(.2);*/
+        max-height: 40px;
+        overflow: hidden;
+        transition: 100ms linear all;
+    }
+    #menuBar:hover{
+        max-height: 999px;
+
+    }
+
+</style>
+
+<nav id = "menuBar">
+    <ul>
+    <ul>1메뉴</ul>
+    <ul>2메뉴</ul>
+    <ul>3메뉴</ul>
+    <ul>4메뉴</ul>
+
+    <ul>1메뉴</ul>
+    <ul>2메뉴</ul>
+    <ul>3메뉴</ul>
+    <ul>4메뉴</ul>
+    </ul>
+</nav>
+
+</body>
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+</html>
